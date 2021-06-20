@@ -1,0 +1,57 @@
+= Zielsetzung =
+Der Textbutler ist eine Flutter-App. Diese erlaubt die "Wandlung von Text", wobei ein
+'''Eingabetext''' in einen '''Ausgabetext''' gewandelt wird, aber auch "Informationen" über einen Text.
+
+Als Wandlung gibt es:
+* "Multiplizierung": ein Text erscheint mehrfach, wobei Teile sich ändern, beispielsweise eine laufende Nummer.
+* Filterung: Durch Angabe von Suchmuster werden nur Teile der Vorlage übernommen
+* Löschungen: Durch Angabe von Suchmuster werden Teile der Vorlage entfernt
+* Ersetzungen: Durch Angabe eines Suchmusters und eines Ersatzes werden Teile gewandelt. Im Ersatztext können Referenzen auf die Trefferstelle enthalten sein.
+ 
+Als Informationen gibt es:
+* Die Anzahl eines Suchmusters
+
+= Aufbau =
+Die Aktionen werden mit "Kommandos" in einer Eingabezeile spezifiziert. Jedes Kommando hat Parameter.
+
+Das Programm verwaltet beliebig viele Textpuffer, die mit Namen gekennzeichnet sind.
+Es gibt vordefinierte Puffer:
+* input: wird standardmäßig als Vorlage der Wandlung benutzt.
+* output: wird standardmäßig als Ziel der Wandlung benutzt.
+* history: dort werden die Kommandos hinterlegt. Fehlerhafte Kommandos werden mit führendem "#" gekennzeichnet.
+* examples: zu jedem Kommando gib es dort mindestens ein Beispiel, es werden die wichtigsten Parameter aufgeführt.
+
+Das Programm bietet vier Textbereiche, für jeden Bereich kann mit einer Combobox bestimmt werden, welcher Puffer dort angezeigt wird. Jeder Puffer kann nur einmal angezeigt werden. Stellt man einen Puffer ein, der schon eine andere Anzeige hat, wird dieser Anzeige ein anderer noch nicht angezeigter Puffer zugeordnet.
+
+Kommandos können so lange verkürzt werden, wie die Eingabe eindeutig ist, ebenso die Parameter:
+Beispielsweise gibt es die Kommandos "clear", "copy" und "count". "cl" ist also eindeutig, oder "cop" oder "cou", nicht aber "c" oder "co".
+
+= Kommandos =
+
+Kommandos bestehen aus dem '''Kommandonamen''' und '''Parametern''', die mit
+<code>parameter=wert</code> angegeben werden, außer bei boolschen Parameter,
+da entfällt die "Zuweisung". Die Reihenfolge der Parameter ist unerheblich.
+
+'''Konvention''' für '''Parameter im Plural''': Existiert ein Parameter im Singular und Plural, wird der Parameter im Plural '''groß geschrieben''': Beispiel: '''value''' und '''Values'''. Grund: Damit können beide Namen stark abgekürzt werden.
+
+Parameter mit Texten benötigen '''Delimiter'''. Jedes Zeichen außer Buchstaben und Ziffern darf als Delimiter benutzt werden, wichtig ist nur, dass der gewählte Delimiter am vor und nach dem String stehen.
+Zulässige Beispiele sind <code>regexpr=!<a href="#">(.*?)</a>!</code>, <code>what="super"</code>
+oder <code>text=?Delimiter sind " oder '?</code>.
+
+Es gibt noch '''interpolierte''' Texte: Diese werden mit einem 'i' und einem ESC-Zeichen vor dem Delimiter gekennzeichnet.
+
+Beispiel: text=i~"Name: joe~nId: 101~n"
+
+In interpolierten Texten können Meta-Konstrukte wie Zeilenwechsel, Tabulator... auftauchen:
+Diese werden mit dem ESC-Zeichen und einer Kennung geschrieben.
+Im Folgenden wird als ESC-Symbol ~ verwendet:
+* ~n ist ein Zeilenwechsel
+* ~t ist ein Tabulator
+* ~r ist ein "Carriage Return" (Wagenrücklauf)
+* ~v ist ein vertikaler Tabulator
+* ~f ist ein FormFeed (Seitenwechsel)
+
+Es gibt Parameter, die keinen Delimiter brauche, weil sie ein Zeichen lang sind, oder keine Blanks enthalten können (Puffernamen).
+
+Parameter '''mit Listen''' benötigen einen Separator, der die Listenelemente trennt. Enthält die Liste Texte, so wird ein "Auto-Separator" benutzt: das ist das erste Zeichen der Liste, 
+beispielsweise <code>Values=";a;b;c"</code>.
