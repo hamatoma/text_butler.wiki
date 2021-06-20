@@ -1,0 +1,9 @@
+Welcome to the text_butler wiki!
+
+= Purpose =
+TextButler is a Flutter app for manipulation of text to analyse text data or create text data (e.g. test data).
+
+* [[Deutsche Dokumentation]]
+
+
+
