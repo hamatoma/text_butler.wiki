@@ -1,0 +1,36 @@
+Gibt Informationen über interne Strukturen aus.
+
+=== Parameter ===
+      
+{| class="wikitable"
+! Name
+! Typ
+! Beschreibung
+! Beispiel
+|-
+| '''append'''
+| boolean
+| Das Ergebnis wird im Zielpuffer angehängt.
+| append
+|-
+| '''output'''
+| Puffername
+| das Ergebnis wird in diesen Puffer geschrieben. Voreinstellung: output
+| output=result
+|-
+| '''what'''
+| string ohne Delimiter
+| Spezifiziert, was ausgegeben werden soll. Möglich sind: buffers Voreinstellung: buffers
+| what=buffers
+|}
+
+=== Beispiel ===
+Kommando:
+<pre>show what=buffers
+</pre>
+Danach steht im Puffer "output":
+<pre>examples
+history
+input
+output
+</pre>
