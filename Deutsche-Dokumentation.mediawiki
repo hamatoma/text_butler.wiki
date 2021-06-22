@@ -1,3 +1,14 @@
+= Überblick =
+* [[clear]] Es kann ein Puffer gelöscht werden. Existiert der Puffer noch nicht, wird er angelegt. 
+* [[copy]] Kopiert einen Puffer in einen anderen, oder einen gegebenen Text in einen Puffer.
+* [[count]] Zählt das Vorkommen eines Suchmusters in einem Puffer.
+* [[duplicate]] "Vervielfachen" eines Textes, wobei mit Platzhaltern laufende Nummern, laufende Zeichenfolgen oder spezifizierte Einzelwerte enthalten sein können.
+* [[execute]] Ausführen von Kommandos in einem Puffer.
+* [[filter]] Mit Suchmustern werden die Teile der Eingabe spezifiziert, die in der Ausgabe erscheinen sollen.
+* [[replace]] Damit können Suchmuster ersetzt werden. Als Suchmuster sind Strings oder reguläre Ausdrücke möglich.
+* [[show]] Gibt Informationen über interne Strukturen aus.
+* [[swap]] Vertauscht den Inhalt von zwei Puffern.
+
 = Zielsetzung =
 Der Textbutler ist eine Flutter-App. Diese erlaubt die "Wandlung von Text", wobei ein
 '''Eingabetext''' in einen '''Ausgabetext''' gewandelt wird, aber auch "Informationen" über einen Text.
@@ -55,3 +66,4 @@ Es gibt Parameter, die keinen Delimiter brauche, weil sie ein Zeichen lang sind,
 
 Parameter '''mit Listen''' benötigen einen Separator, der die Listenelemente trennt. Enthält die Liste Texte, so wird ein "Auto-Separator" benutzt: das ist das erste Zeichen der Liste, 
 beispielsweise <code>Values=";a;b;c"</code>.
+
