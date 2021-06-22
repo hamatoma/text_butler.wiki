@@ -1,0 +1,13 @@
+Deutsche Dokumentation
+
+* [[Deutsche_Dokumentaion]]
+** [[clear]]
+** [[copy]]
+** [[count]]
+** [[duplicate]]
+** [[execute]]
+** [[filter]]
+** [[replace]]
+** [[show]]
+** [[swap]]
+
