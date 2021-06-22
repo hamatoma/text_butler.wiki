@@ -1,0 +1,150 @@
+Mit Suchmustern werden die Teile der Eingabe spezifiziert, die in der Ausgabe erscheinen sollen.
+
+=== Parameter ===
+
+{| class="wikitable"
+! Name
+! Typ
+! Beschreibung
+! Beispiel
+|-
+| '''append'''
+|boolean
+| das Ergebnis wird im Zielpuffer angehängt
+| app
+|-
+| '''end'''
+| regulärer Ausdruck
+| Es werden nur Zeilen untersucht, die vor einer Zeile stehen, die auf diesen regulären Ausdruck passt.
+| end="</address>"
+|-
+| '''filter'''
+| regulärer Ausdruck
+| Passt eine Zeile auf diesen regulärer Ausdruck, wird sie ins Ziel übernommen.
+| filter=/2021\.\d+.\d+/
+|-
+| '''Filters'''
+| stringList
+| Eine Liste von regulären Ausdrücken: Passte eine auf eine Zeile, wird diese ins Ziel übernommen. Auto-Separator.
+| Filters=";/Hello /;/[hH]i /"
+|-
+| '''input'''
+| Puffername
+| Der Text aus diesem Puffer wird vervielfacht. Voreinstellung: input
+| input=data
+|-
+| '''meta'''
+| character
+| Delimiter für die Platzhalter innerhalb von '''input'''. Voreinstellung: %
+| meta=%
+|-
+| '''output'''
+| Puffername
+| das Ergebnis wird in diesen Puffer geschrieben. Voreinstellung: output
+| output=result
+|-
+| '''repeat'''
+| int
+| Ist diese Zahl größer 1, wird der Bereich '''start''' und '''end''' entsprechend oft gesucht. 0:  beliebig oft suchen. 
+Nur sinnvoll, wenn sowohl '''start''' und '''end''' definiert sind. Voreinstellung: 1
+| repeat=0
+|-
+| '''start'''
+| regulärer Ausdruck
+| Es werden nur Zeilen untersucht, die hinter einer Zeile stehen, die auf diesen regulären Ausdruck passt.
+| start=/<address>/
+|-
+| '''template'''
+| string
+| Für jeden Treffer wird diese Vorlage ausgegeben, nachdem dort die Platzhalter ersetzt wurden.
+Wird kein '''template''' angegeben, wird die ganze Zeile mit dem Treffer ausgegeben. Kann interpolierten Text enthalten.
+| template=i~"Name: %1%~n"
+|-
+| '''Templates'''
+| stringList
+| Das Analogon zu '''template''', wenn '''Filters''' statt '''filter''' angegeben wurde.
+Der erste Eintrag in 'Templates' ist dem ersten Eintrag in '''Filters''' zugeordnet, usw.
+Wird kein '''Templates''' angegeben, wird die ganze Zeile mit dem Treffer ausgegeben. Kann interpolierten Text enthalten.
+| Templates=i~";Name: %1%~n;Id: %1%~n"
+|}
+
+'''Hinweis''': Von den Parametern '''filter''' und '''Filters''' muss genau einer angegeben werden, also nicht keiner
+und nicht beide.
+Von den Parametern '''template''' und '''Templates''' darf höchstens einer angegeben werden.
+
+=== Platzhalter ===
+In den Parametern '''template''' und '''Templates''' können folgende Platzhalter auftauchen:
+* %group0%: der gesamte Treffer des regulären Ausdrucks.
+* %group1%: das, was mit dem ersten Klammerpaar im regulären Ausdruck gefunden wird. Klammerpaare werden nach dem Auftreten der öffnenden Klammer nummeriert.
+* %group2%: das, was mit dem zweiten Klammerpaar im regulären Ausdruck gefunden wird.
+und so weiter.
+* %0%: die Kurzform für %group0%
+* %1%: die Kurzform für %group1%
+
+'''Hinweis:''' Die Delimiter "%" der Platzhalter kann über den Parameter '''meta''' geändert werden.
+
+=== Beispiele ===
+
+Gilt für alle Beispiele: In Puffer input steht:
+<pre><?xml version="1.0" encoding="UTF-8"?>
+<staff>
+  <company>
+    <name>Easy Rider</name>
+  </company>
+  <person>
+    <id>1</id>
+    <name>Adam</name>
+  </person>
+  <person>
+    <id>2</id>
+    <name>Berta</name>
+  </person>
+  <person>
+    <id>3</id>
+    <name>Charly</name>
+  </person>
+</staff>
+</pre>
+Kommando:
+<pre>filter fi=/name/
+</pre>
+In Puffer output steht:
+<pre>    <name>Easy Rider</name>
+    <name>Adam</name>
+    <name>Berta</name>
+    <name>Charly</name>
+</pre>
+Kommando:
+<pre>filter start=/<person/ end=!</person! fi=/name/ repeat=2
+</pre>
+In Puffer output steht:
+<pre>    <name>Adam</name>
+    <name>Berta</name>
+</pre>
+Kommando:
+<pre>filter start=/<person/ end=!</person! fi=/<(name|id)>(.*?)</ repeat=2 template="%group1%: %group2%
+</pre>
+In Puffer output steht:
+<pre>id: 1
+name: Adam
+id: 2
+name Berta
+</pre>
+Kommando:
+<pre>filter start=/<person/ end=!</person! Filters=";<name;<id" repeat=2
+</pre>
+In Puffer output:
+<pre>    <id>1</id>    
+    <name>Adam</name>
+    <id>1</id>    
+    <name>Berta</name>
+</pre>
+Kommando:
+<pre>filter start=/<person/ end=!</person! Filters=";<(name)>(.?*)<;<id>(.?*)<" repeat=2 Templates=";%1%: %2%;no: %1%"
+</pre>
+In Puffer output:
+<pre>no: 1
+name: Adam
+no: 2
+name: Berta
+</pre>
