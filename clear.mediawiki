@@ -1,0 +1,20 @@
+== clear ==
+Es kann ein Puffer gelöscht werden. Existiert der Puffer noch nicht, wird er angelegt.
+
+=== Parameter ===
+{| class="wikitable"
+! Name
+! Typ
+! Beschreibung
+! Beispiel
+|-
+| '''output'''
+| Puffername
+| Das Ergebnis wir in diesen Puffer geschrieben. Voreinstellung: output
+| output=result
+|}
+
+=== Beispiel ===
+<pre>clear o=history
+</pre>
+Danach ist die Historie leer.
