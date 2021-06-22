@@ -1,4 +1,4 @@
-* [[Deutsche_Dokumentaion]]
+* [[Deutsche-Dokumentation]]
 ** [[Deutsche-Dokumentation|Überblick]]
 ** [[clear]]
 ** [[copy]]
