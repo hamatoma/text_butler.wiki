@@ -9,4 +9,4 @@
 ** [[replace]]
 ** [[show]]
 ** [[swap]]
-** [[text_slave (command line program)]]
+** [[text_slave (Kommandozeilenprogramm)]]
