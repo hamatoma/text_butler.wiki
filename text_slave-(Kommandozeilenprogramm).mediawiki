@@ -24,7 +24,7 @@ copy text="^(memory_limit|upload_max_filesize|max_file_uploads|post_max_size|"
 copy text="max_execution_time|max_input_time|default_socket_timeout)" output=regexpr append
 copy text=i~"== previous values~n"
 # log the current data of some variables (settings):
-filter input=data append regexpr=i~"~[regexpr]~"
+filter input=data append regexpr=i~"~[regexpr]"
 # replace some settings:
 replace input=data output=data regexpr=/^(memory_limit\s*=\s*).*$/ with="%group1%2048M"
 replace input=data output=data regexpr=/^(upload_max_filesize\s*=\s*).*$/ with="%group1%512M"
@@ -34,8 +34,8 @@ replace input=data output=data regexpr=/^(max_input_time\s*=\s*).*$/ with="%grou
 replace input=data output=data regexpr=/^(default_socket_timeout\s*=\s*).*$/ with="%group1%600"
 copy text=i~"~n== current values~n" output=mylog append
 # log the current settings:
-filter input=data append regexpr=i~"~[regexpr]~"
-save 
+filter input=data append regexpr=i~"~[regexpr]"
+store file="/etc/php/7.3/php.ini" input=data
 EOS
 </pre>
 '''Hinweis''': Die Daten, die im Puffer "output" gesammelt werden, werden automatisch nach Ausführen der Kommandos
