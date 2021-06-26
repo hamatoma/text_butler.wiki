@@ -34,6 +34,7 @@ Es gibt vordefinierte Puffer:
 
 Das Programm bietet vier Textbereiche, für jeden Bereich kann mit einer Combobox bestimmt werden, welcher Puffer dort angezeigt wird. Jeder Puffer kann nur einmal angezeigt werden. Stellt man einen Puffer ein, der schon eine andere Anzeige hat, wird dieser Anzeige ein anderer noch nicht angezeigter Puffer zugeordnet.
 
+== Abkürzung von Kommandonamen und Parameternamen ==
 Kommandos können so lange verkürzt werden, wie die Eingabe eindeutig ist, ebenso die Parameter:
 Beispielsweise gibt es die Kommandos "clear", "copy" und "count". "cl" ist also eindeutig, oder "cop" oder "cou", nicht aber "c" oder "co".
 
@@ -49,6 +50,7 @@ Parameter mit Texten benötigen '''Delimiter'''. Jedes Zeichen außer Buchstaben
 Zulässige Beispiele sind <code>regexpr=!<a href="#">(.*?)</a>!</code>, <code>what="super"</code>
 oder <code>text=?Delimiter sind " oder '?</code>.
 
+== Interpolierte Texte ==
 Es gibt noch '''interpolierte''' Texte: Diese werden mit einem 'i' und einem ESC-Zeichen vor dem Delimiter gekennzeichnet.
 
 Beispiel: text=i~"Name: joe~nId: 101~n"
@@ -62,7 +64,7 @@ Im Folgenden wird als ESC-Symbol ~ verwendet:
 * ~v ist ein vertikaler Tabulator
 * ~f ist ein FormFeed (Seitenwechsel)
 
-Es gibt Parameter, die keinen Delimiter brauche, weil sie ein Zeichen lang sind, oder keine Blanks enthalten können (Puffernamen).
+Es gibt Parameter, die keinen Delimiter brauchen, weil sie ein Zeichen lang sind, oder keine Blanks enthalten können (Puffernamen).
 
 Parameter '''mit Listen''' benötigen einen Separator, der die Listenelemente trennt. Enthält die Liste Texte, so wird ein "Auto-Separator" benutzt: das ist das erste Zeichen der Liste, 
 beispielsweise <code>Values=";a;b;c"</code>.
