@@ -65,6 +65,7 @@ Im Folgenden wird als ESC-Symbol ~ verwendet:
 * ~r ist ein "Carriage Return" (Wagenrücklauf)
 * ~v ist ein vertikaler Tabulator
 * ~f ist ein FormFeed (Seitenwechsel)
+* ~[bufferName] ist der Inhalt des Puffers "bufferName"
 
 Es gibt Parameter, die keinen Delimiter brauchen, weil sie ein Zeichen lang sind, oder keine Blanks enthalten können (Puffernamen).
 
