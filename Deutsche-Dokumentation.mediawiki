@@ -5,8 +5,10 @@
 * [[duplicate]] "Vervielfachen" eines Textes, wobei mit Platzhaltern laufende Nummern, laufende Zeichenfolgen oder spezifizierte Einzelwerte enthalten sein können.
 * [[execute]] Ausführen von Kommandos in einem Puffer.
 * [[filter]] Mit Suchmustern werden die Teile der Eingabe spezifiziert, die in der Ausgabe erscheinen sollen.
+* [[load]] Laden eines Puffers mit einem Dateiinhalt.
 * [[replace]] Damit können Suchmuster ersetzt werden. Als Suchmuster sind Strings oder reguläre Ausdrücke möglich.
 * [[show]] Gibt Informationen über interne Strukturen aus.
+* [[store]] Speichern eines Puffers in eine Datei.
 * [[swap]] Vertauscht den Inhalt von zwei Puffern.
 
 = Zielsetzung =
