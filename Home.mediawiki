@@ -3,6 +3,17 @@ Welcome to the text_butler wiki!
 = Purpose =
 TextButler is a Flutter app for manipulation of text to analyse text data or create text data (e.g. test data).
 
+=  Installation =
+There are some precompiled packages ready for installation.
+== Linux ==
+There is a ready package for the architecture x86_64 (64-bit Intel/Amd):
+<pre>
+wget -O /tmp/Install.sh https://github.com/hamatoma/text_butler/tree/main/tools/x86_64/Install.sh
+# this script contains all needed data. Though it can be "transported" by an USB stick and so on.
+bash /tmp/Install.sh
+</pre>
+
+= Content =
 * [[Deutsche Dokumentation]]
 
 
