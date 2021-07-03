@@ -1,4 +1,5 @@
 Damit können Suchmuster ersetzt werden. Als Suchmuster sind Strings oder reguläre Ausdrücke möglich.
+Mit einem Kommando können viele Suchmuster auf einmal mit jeweils anderm Wert versehen werden.
 
 Bei regulären Suchmustern kann ein Teil des Treffers im Ersatz verwendet werden.
 
@@ -27,21 +28,98 @@ Bei regulären Suchmustern kann ein Teil des Treffers im Ersatz verwendet werden
 |-
 | '''meta'''
 | character
-| Delimiter für die Platzhalter innerhalb von '''input'''. Voreinstellung: %
+| Delimiter für die Referenzen innerhalb von des Ersatzmusters (Gruppen). Voreinstellung: %
 | meta=%
 |-
-| '''regexpr'''
-| regulärer Ausdruck
-| Dieser reguläre Ausdruck wird gesucht.
-| regexpr=/name\s+([A-Z]\w*)/
+| '''isRegExpr'''
+| bool
+| Die Suchausdrücke sind reguläre Ausdrücke.
+| isRegExpr
 |-
-| '''with'''
-| string
-| Ersatztext. Kann Bezüge zum Suchtext enthalten, wenn '''regexpr''' verwendet wird.
-| with=i~"Name: %group1%~n"
-|-
-| '''what'''
-| string
-| Ein Suchmuster ohne Metazeichen ("reiner Text"). Alternative zu '''regexpr'''.
-| what="Hello "
+| '''What'''
+| stringList
+| Eine Liste mit abwechselnd Suchmuster und Ersatzwert, beginnend mit Separator (Autoseparator).
+Suchmuster ist je nach Vorkommen von isRegExpr ein regulärer Ausdruck oder ein normaler String.
+| what="|:id;19429|:date|2021-06-27"<br>
+<code>isRegExpr what=";<(name|id)>(.*?)</(name|id)>;%group1%: %group2%;<br/>;"</code>
 |}
+=== Referenzen bei Ersatzwerten ===
+Es können Referenzen auf das Suchmuster beim Ersatzwert angegeben werden:
+* Bei normalen Strings und regulären Ausdrücken: %group0% (oder abgekürzt %0%), damit ist der Suchstring gemeint.
+* Nur bei regulären Ausdrücken: %groupN% (oder abgekürzt %N%). N steht für eine Zahl (1, 2, ...) und referenziert den Treffer der N-ten Klammer im Suchausdruck.
+* Der Delimiter der Gruppen (im Beispiel "%") kann mit dem Parameter '''meta''' umdefiniert werden.
+'''Beispiel''' mit normalem String:
+<pre>
+what=";Long sentence with many words.;%0 %0 %0"
+</pre>
+Hier wird jeder gefundene Treffer drei mal wiederholt.
+<hr>
+'''Beispiel''' mit regulären Ausdrücken:
+<pre>
+isRegExpr what=;<(name|id)>(.*?)</(name|id)>;%group1%: %group2%;<br/?>;"
+</pre>
+Beschreibung der Suchausdrücke:
+* Suche <code>'<'</code>, gefolgt von "name" oder "id" (definiert als Gruppe 1, da erste Klammer), gefolgt von <code>'">"</code>, gefolgt von beliebigem String ohne den nachfolgenden Ausdruck (wegen des "*?") (definiert als Gruppe 2, da 2.te Klammer), gefolgt von <code>"<" und "/"</code>, gefolgt von "name" oder "id" (definiert als Gruppe 3, da 3.te Klammer).
+* Ersetze das obige Muster durch die die ersten Gruppe (also "name" oder "id").
+* Suche <code>"<br"</code>, gefolgt von "/" oder auch nicht (wegen des '?'), gefolgt von ">".
+* Ersetze dieses Muster durch nichts (zwischen Separator ";" und dem Stringende " steht nichts.
+Im Puffer, in dem ersetzt wird, steht:
+<pre>
+<name>Adam</name></br>
+<id>27</name><br>
+</pre>
+Im Ergebnispuffer steht dann:
+<pre>
+name: Adam
+id: 27
+</pre>
+
+=== Beispiele ===
+==== Beispiel 1: Ersetzen der benannten Parameter in SQL-Statement ====
+Im Puffer sql steht:
+<pre>
+SELECT
+  bill_no,
+  (SELECT sum(price) FROM billitems bi
+    WHERE bb.billitem_bill=bi.bill_id
+      AND billitem_date = :date
+  ) as price_sum
+FROM bill bb
+WHERE
+  bb.bill_name like :name AND bill_created = :date
+;
+</pre>
+Kommando:
+<pre>
+replace What="/:name/'Miller'/:date/'2021-06-02'" input=sql
+</pre>
+Im Ergebnispuffer output (Voreinstellung) steht:
+<pre>
+SELECT
+  bill_no,
+  (SELECT sum(price) FROM billitems bi
+    WHERE bb.billitem_bill=bi.bill_id
+      AND billitem_date = '2021-06-02'
+  ) as price_sum
+FROM bill bb
+WHERE
+  bb.bill_name like 'Miller' AND bill_created = '2021-06-02'
+;
+</pre>
+==== Beispiel 2: Vertauschen von Spalten in einer CSV-Datei ====
+Im Puffer input steht:
+<pre>
+name;id;year
+Adam;10;1970
+Berta;11;2003
+</pre>
+Kommando:
+<pre>
+replace isRegExpr What="/(.*?);(.*?);(.*)/%2%;%3%;%1%"
+</pre>
+Im Ergebnispuffer output (Voreinstellung) steht:
+<pre>
+id;year;name
+10;1970;Adam
+11;2003;Berta
+</pre>
