@@ -33,7 +33,7 @@ Diese Platzhalter werden im Vorlagetext eingefügt und bei der Duplizierung durc
 | stringList
 | eine Liste von Textlisten, wenn mehrere fortlaufende Elemente verwendet werden. Verschachtelte Auto-Separatoren:
 Einer zum Trennen der "Bereiche", im Beispiel ";", je Bereich einer zum Trennen der Werte, im Beispiel "," und "/".
-| ListValues=";,adam,berta,charly;/male/female/diverse;,41,23,59"
+| ListValues=";,"adam","berta","charly";"/male/female/diverse";,"41","23","59"
 |-
 | '''meta'''
 | character
