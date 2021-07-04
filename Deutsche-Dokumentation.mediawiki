@@ -53,11 +53,11 @@ Zulässige Beispiele sind <code>regexpr=!<a href="#">(.*?)</a>!</code>, <code>wh
 oder <code>text=?Delimiter sind " oder '?</code>.
 
 == Interpolierte Texte ==
-Es gibt noch '''interpolierte''' Texte: Diese werden mit einem 'I' und einem ESC-Zeichen vor dem Delimiter gekennzeichnet.
+Es gibt noch '''interpolierte''' Texte: Diese werden mit einem 'i' und einem ESC-Zeichen vor dem Delimiter gekennzeichnet.
 
 '''Beispiel:'''
 <pre>
-text=I&"Name: joe&nId: 101&n"
+text=i&"Name: joe&nId: 101&n"
 </pre>
 
 In interpolierten Texten können Meta-Konstrukte wie Zeilenwechsel, Tabulator... auftauchen:
@@ -84,7 +84,7 @@ Parameter '''mit Listen''' benötigen einen Separator, der die Listenelemente tr
 
 '''Beispiel:'''
 <pre>
-Values=;"a";I~/"Hi~n/;'/home/bin'</code>. 
+Values=;"a";i~/"Hi~n/;'/home/bin'</code>. 
 </pre>
 Hier wird eine Liste mit drei Texten definiert, der erste Text hat als Delimiter ", der zweite ist ein interpretierter Text mit Metazeichen ~ und Delimiter "/", der dritte benutzt als Delimiter '.
 
@@ -92,7 +92,7 @@ Auto-Separatoren haben den Vorteil gegenüber festgelegten Separatoren, dass Kon
 
 == Stringlisten mit interpretiertem Text ==
 Eine Stringliste kann auch mit einem interpretierten String ausgedrückt werden. Der Inhalt der Liste wird dann aus einem Puffer geholt:
-* <code>I&"&[bufferName]type</code>&" Der Inhalt von Puffer "bufferName" wird als Liste eingesetzt, wobei "type" spezifiziert, wie der Inhalt in Listenelemente getrennt wird. "type" kann sein:
+* <code>i&"&[bufferName]type</code>&" Der Inhalt von Puffer "bufferName" wird als Liste eingesetzt, wobei "type" spezifiziert, wie der Inhalt in Listenelemente getrennt wird. "type" kann sein:
   * '''line''' Jede Zeile ist ein Listenelement
   * '''sentence''' Die Listenelemente werden durch Leerzeilen getrennt
 * Eine mehrfache Nutzung des Musters ist möglich, also das Zusammensetzen der Liste aus mehreren Puffern.
@@ -100,7 +100,7 @@ Eine Stringliste kann auch mit einem interpretierten String ausgedrückt werden.
 
 '''Beispiel:'''
 <pre>
-Values=;"header";I%"%[data]line%";"footer"
+Values=;"header";i%"%[data]line%";"footer"
 </pre>
 In Puffer "data" steht:
 <pre>
@@ -114,3 +114,22 @@ Jonny
 Eve
 footer
 </pre>
+
+== Reguläre Ausdrücke ==
+Ein regulärer Ausdruck ist syntaktisch ein String mit dem Prefix 'r' (Groß-/Kleinschreibung berücksichtigen) oder 'R' (Groß-/Kleinschreibung ist egal).
+
+Sinnvoll ist ein regulärer Ausdruck natürlich nur bei Suchmustern.
+
+'''Beispiele'''
+<pre>
+# Einfacher Suchstring für Dezimalzahlen:
+what=r/(\d+)/
+# Liste von Suchstrings, findet "<name>" und "<id>" und "<BR/>> und "<br/> ...
+What=;r/<(name|id)>/;R"<br/?>"
+</pre>
+
+Es ist eine Mischung mit interpretierten Texten möglich, dann steht vor dem Delimiter <code>ri<Esc></code> oder <code>Ri<Esc></code>:
+<pre>
+what=Ri&/###&<name>&\d+/
+</pre>
+Hier wird nach "###" gefolgt vom Inhalt des Puffers "name" gefolgt von einer Dezimalzahl gesucht, wobei die Groß-/Kleinschreibung keine Rolle spielt.
