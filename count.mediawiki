@@ -13,11 +13,6 @@ Zählt das Vorkommen eines Suchmusters in einem Puffer.
 | Das Ergebnis wird im Zielpuffer angehängt.
 | append
 |-
-| '''ignore'''
-|boolean
-| Groß-/Kleinschreibung spielt keine Rolle.
-| ignore
-|-
 | '''input'''
 | Puffername
 | In diesem Puffer wird gezählt. Voreinstellung: input
@@ -38,18 +33,11 @@ Zählt das Vorkommen eines Suchmusters in einem Puffer.
 | Vorlage, wie die Ergebnismeldung aussieht. Muss '''marker''' enthalten. Voreinstellung: der Wert von '''marker'''
 | template="# hits: *"
 |-
-| '''regexpr'''
-| regulärer Ausdruck
-| Suchmuster als regulärer Ausdruck.
-| regexpr=/(\d+)/
-|-
 | '''what'''
 | string
-| Suchmuster als String ohne Metazeichen. 
-| what="address"
+| Suchmuster: String (auch interpoliert) oder regulärer Ausdruck
+| what="address"<br>what=r/\d+/
 |}
-
-'''Hinweis:''' Es muss genau einer von '''regexpr''' oder '''what''' angegeben werden, nicht beide oder keiner.
 
 === Beispiele ===
 Im Puffer "input" steht: 
@@ -63,9 +51,9 @@ Danach steht in "output":
 <pre>4
 </pre>
 Kommandos:
-<pre>count regex=/\S+/ template="# Wörter" output=statistic
-count regexpr=/[.;!?]/ t=', # Sätze' o=statistic append
-count regexpr=/./ t=', # Zeichen' o=statistic append
+<pre>count what=r/\S+/ template="# Wörter" output=statistic
+count regexpr=r/[.;!?]/ t=', # Sätze' o=statistic append
+count regexpr=r/./ t=', # Zeichen' o=statistic append
 </pre>
 Danach steht im Puffer "statistic": 
 <pre>12 Wörter, 2 Sätze, 59 Zeichen
