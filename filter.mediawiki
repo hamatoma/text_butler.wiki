@@ -30,7 +30,7 @@ Mit Suchmustern werden die Teile der Eingabe spezifiziert, die in der Ausgabe er
 |-
 | '''input'''
 | Puffername
-| Der Text aus diesem Puffer wird vervielfacht. Voreinstellung: input
+| Der Text aus diesem Puffer wird gefiltert. Voreinstellung: input
 | input=data
 |-
 | '''meta'''
