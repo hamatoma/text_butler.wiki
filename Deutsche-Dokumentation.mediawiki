@@ -140,6 +140,10 @@ Hier wird nach "###" gefolgt vom Inhalt des Puffers "name" gefolgt von einer Dez
 ! Beschreibung
 ! Beispiele
 |-
+| '''bool'''
+| Wahrzeitswert. Dazu wird kein Wert benötigt. Der "Wert" entsteht, wenn der Parameter mit Typ bool angegeben wird (ohne '=').
+|
+|-
 | '''bufferName'''
 | Name eines Puffers. Ohne Delimiter. Nur Buchstaben, Ziffern und '_'.
 | <code>input</code> <code>ScriptSQL</code>
@@ -147,6 +151,14 @@ Hier wird nach "###" gefolgt vom Inhalt des Puffers "name" gefolgt von einer Dez
 | '''character'''
 | genau ein Zeichen. Ohne Delimiter.
 | <code>%</code> <code>~</code>
+|-
+| '''nat'''
+| "natürliche" Zahl, das ist eine nichtnegative ganze Zahl.
+| <code>0</code> <code>3299</code>
+|-
+| '''natList'''
+| Liste mit natürlichen Zahlen, Separator ist das Komma ',', also kein Autoseparator.
+| <code>3,9,2,44</code>
 |-
 | '''pattern'''
 | Suchmuster: entweder ein String, ein Groß/Kleinschrebung ignorierender String, ein regulärer Ausdruck. Jeder dieser Untertypen darf interpolierend sein.
@@ -163,13 +175,5 @@ Hier wird nach "###" gefolgt vom Inhalt des Puffers "name" gefolgt von einer Dez
 | '''stringList'''
 | Liste mit Strings, mit Autoseparator.
 | <code>;"Adam";!"Adam" and "Eve"!</code>
-|-
-| '''nat'''
-| "natürliche" Zahl, das ist eine nichtnegative ganze Zahl.
-| <code>0</code> <code>3299</code>
-|-
-| '''natList'''
-| Liste mit natürlichen Zahlen, Separator ist das Komma ',', also kein Autoseparator.
-| <code>3,9,2,44</code>
 |}
 
