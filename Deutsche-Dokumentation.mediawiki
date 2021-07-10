@@ -133,3 +133,43 @@ Es ist eine Mischung mit interpretierten Texten möglich, dann steht vor dem Del
 what=Ri&/###&<name>&\d+/
 </pre>
 Hier wird nach "###" gefolgt vom Inhalt des Puffers "name" gefolgt von einer Dezimalzahl gesucht, wobei die Groß-/Kleinschreibung keine Rolle spielt.
+
+== Parametertypen ==
+{| class="wikitable"
+! Name
+! Beschreibung
+! Beispiele
+|-
+| '''bufferName'''
+| Name eines Puffers. Ohne Delimiter. Nur Buchstaben, Ziffern und '_'.
+| <code>input</code> <code>ScriptSQL</code>
+|-
+| '''character'''
+| genau ein Zeichen. Ohne Delimiter.
+| <code>%</code> <code>~</code>
+|-
+| '''pattern'''
+| Suchmuster: entweder ein String, ein Groß/Kleinschrebung ignorierender String, ein regulärer Ausdruck. Jeder dieser Untertypen darf interpolierend sein.
+| <code>"simple string"</code> <code>I/case insensitive string/</code> <code>i~"one~ntwo~n"</code> <code>r![rR]eg(ular)? [eE]xpr!</code>
+|-
+| '''patternList'''
+| Liste mit Suchmustern, mit Autoseparator.
+| <code>;r/[Rr]eg[eE]xp/;I/name/;"Adam"</code>
+|-
+| '''string'''
+| String mit Delimitern, auch interpoliert.
+| <code>"Adam"</code> <code>i~'1~n2'</code>
+|-
+| '''stringList'''
+| Liste mit Strings, mit Autoseparator.
+| <code>;"Adam";!"Adam" and "Eve"!</code>
+|-
+| '''nat'''
+| "natürliche" Zahl, das ist eine nichtnegative ganze Zahl.
+| <code>0</code> <code>3299</code>
+|-
+| '''natList'''
+| Liste mit natürlichen Zahlen, Separator ist das Komma ',', also kein Autoseparator.
+| <code>3,9,2,44</code>
+|}
+
