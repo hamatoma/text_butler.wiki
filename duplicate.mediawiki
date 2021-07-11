@@ -10,66 +10,66 @@ Diese Platzhalter werden im Vorlagetext eingefügt und bei der Duplizierung durc
 ! Beispiel
 |-
 | '''append'''
-| boolean
+| [[Deutsche-Dokumentation#parametertypen|bool]]
 | Das Ergebnis wird im Zielpuffer angehängt.
-| append
+| <code>append</code>
 |-
 | '''baseChar'''
-| character
+| [[Deutsche-Dokumentation#parametertypen|character]]
 | Basis für laufende Zeichenfolge.
-| baseChar=a
+| <code>baseChar=a</code>
 |-
 | '''count'''
-| int
+| [[Deutsche-Dokumentation#parametertypen|nat]]
 | So oft wird der Text kopiert.
-| count=3
+| <code>count=3</code>
 |-
 | '''input'''
-| Puffername
+| [[Deutsche-Dokumentation#parametertypen|bufferName]]
 | Der Text aus diesem Puffer wird vervielfacht. Voreinstellung: input
-| input=data
+| <code>input=data</code>
 |-
 | '''ListValues'''
-| stringList
+| [[Deutsche-Dokumentation#parametertypen|listOfStringList]]
 | eine Liste von Textlisten, wenn mehrere fortlaufende Elemente verwendet werden. Verschachtelte Auto-Separatoren:
 Einer zum Trennen der "Bereiche", im Beispiel ";", je Bereich einer zum Trennen der Werte, im Beispiel "," und "/".
-| ListValues=";,"adam","berta","charly";"/male/female/diverse";,"41","23","59"
+| <code>ListValues=";,"adam","berta","charly";"/male/female/diverse";,"41","23","59"</code>
 |-
 | '''meta'''
-| character
+| [[Deutsche-Dokumentation#parametertypen|character]]
 | Delimiter für die Platzhalter innerhalb von '''input'''. Voreinstellung: %
-| meta=%
+| <code>meta=%</code>
 |-
 | '''offset'''
-| int
+| [[Deutsche-Dokumentation#parametertypen|nat]]
 | Basis für laufende Elemente. Voreinstellung: 0
-| offset=100
+| <code>offset=100</code>
 |-
 | '''Offsets'''
-| intList
+| [[Deutsche-Dokumentation#parametertypen|natList]]
 | Eine Liste von Offsets, wenn mehrere fortlaufende Elemente verwendet werden.
-| Offsets=10,1,100
+| <code>Offsets=10,1,100</code>
 |-
 | '''output'''
-| Puffername
+| [[Deutsche-Dokumentation#parametertypen|bufferName]]
 | das Ergebnis wird in diesen Puffer geschrieben. Voreinstellung: output
-| output=result
+| <code>output=result</code>
 |-
 | '''step'''
-| int
+| [[Deutsche-Dokumentation#parametertypen|nat]]
 | Abstand zwischen zwei fortlaufenden Elementen.
-| step=2
+| <code>step=2</code>
 |-
 | '''Steps'''
-| intList
+| [[Deutsche-Dokumentation#parametertypen|natList]]
 | Eine Liste von '''step'''-Angaben, wenn mehrere fortlaufende Elemente verwendet werden.
-| Steps=2,1,10
+| <code>Steps=2,1,10</code>
 |-
 | '''Values'''
-| stringList
+| [[Deutsche-Dokumentation#parametertypen|stringList]]
 | Eine Liste von Texten, die fortlaufend eingefügt werden. Auto-Separator. Kann auch interpolierter Text sein.
-| Values=",bob,eva"
-Values=i%",%tone%n,%ttwo%n,%tthree%n"
+| <code>Values=",bob,eva"</code><br/>
+<code>Values=i%",%tone%n,%ttwo%n,%tthree%n"</code>
 |}
 
 === Platzhalter ===
