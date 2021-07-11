@@ -12,36 +12,31 @@ Bei regulären Suchmustern kann ein Teil des Treffers im Ersatz verwendet werden
 ! Beispiel
 |-
 | '''append'''
-|boolean
+| [[Deutsche-Dokumentation#parametertypen|bool]]
 | das Ergebnis wird im Zielpuffer angehängt
-| app
+| <code>app</code>
 |-
 | '''input'''
-| Puffername
+| [[Deutsche-Dokumentation#parametertypen|bufferName]]
 | Der Text aus diesem Puffer wird untersucht. Voreinstellung: input
-| input=data
+| <code>input=data</code>
 |-
 | '''output'''
-| Puffername
+| [[Deutsche-Dokumentation#parametertypen|bufferName]]
 | das Ergebnis wird in diesen Puffer geschrieben. Voreinstellung: output
-| output=result
+| <code>output=result</code>
 |-
 | '''meta'''
-| character
+| [[Deutsche-Dokumentation#parametertypen|character]]
 | Delimiter für die Referenzen innerhalb von des Ersatzmusters (Gruppen). Voreinstellung: %
-| meta=%
-|-
-| '''isRegExpr'''
-| bool
-| Die Suchausdrücke sind reguläre Ausdrücke.
-| isRegExpr
+| <code>meta=%</code>
 |-
 | '''What'''
-| stringList
+| [[Deutsche-Dokumentation#parametertypen|patternList]]
 | Eine Liste mit abwechselnd Suchmuster und Ersatzwert, beginnend mit Separator (Autoseparator).
-Suchmuster ist je nach Vorkommen von isRegExpr ein regulärer Ausdruck oder ein normaler String.
-| what="|:id;19429|:date|2021-06-27"<br>
-<code>isRegExpr what=";<(name|id)>(.*?)</(name|id)>;%group1%: %group2%;<br/>;"</code>
+Suchmuster ist ein regulärer Ausdruck, ein normaler String oder ein String ohne Berücksichtigung von Groß-/Kleinschreibung.
+| <code>What=|":id"|"19429"|":date"|"2021-06-27"</code><br/>
+<code>What=;r/<(name|id)>(.*?)</(name|id)>/;"%group1%: %group2%";"<br/>";""</code>
 |}
 === Referenzen bei Ersatzwerten ===
 Es können Referenzen auf das Suchmuster beim Ersatzwert angegeben werden:
@@ -50,13 +45,13 @@ Es können Referenzen auf das Suchmuster beim Ersatzwert angegeben werden:
 * Der Delimiter der Gruppen (im Beispiel "%") kann mit dem Parameter '''meta''' umdefiniert werden.
 '''Beispiel''' mit normalem String:
 <pre>
-what=";Long sentence with many words.;%0 %0 %0"
+What=;"Long sentence with many words.";"%0 %0 %0"
 </pre>
 Hier wird jeder gefundene Treffer drei mal wiederholt.
 <hr>
 '''Beispiel''' mit regulären Ausdrücken:
 <pre>
-isRegExpr what=;<(name|id)>(.*?)</(name|id)>;%group1%: %group2%;<br/?>;"
+What=;r/<(name|id)>(.*?)</(name|id)>/;"%group1%: %group2%";R/<br/?>/;""
 </pre>
 Beschreibung der Suchausdrücke:
 * Suche <code>'<'</code>, gefolgt von "name" oder "id" (definiert als Gruppe 1, da erste Klammer), gefolgt von <code>'">"</code>, gefolgt von beliebigem String ohne den nachfolgenden Ausdruck (wegen des "*?") (definiert als Gruppe 2, da 2.te Klammer), gefolgt von <code>"<" und "/"</code>, gefolgt von "name" oder "id" (definiert als Gruppe 3, da 3.te Klammer).
@@ -91,7 +86,7 @@ WHERE
 </pre>
 Kommando:
 <pre>
-replace What="/:name/'Miller'/:date/'2021-06-02'" input=sql
+replace What=;/:name/;'Miller';/:date/;"'2021-06-02'" input=sql
 </pre>
 Im Ergebnispuffer output (Voreinstellung) steht:
 <pre>
@@ -115,7 +110,7 @@ Berta;11;2003
 </pre>
 Kommando:
 <pre>
-replace isRegExpr What="/(.*?);(.*?);(.*)/%2%;%3%;%1%"
+replace What=|r/(.*?);(.*?);(.*)/|"%2%;%3%;%1%"
 </pre>
 Im Ergebnispuffer output (Voreinstellung) steht:
 <pre>
