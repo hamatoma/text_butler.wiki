@@ -9,17 +9,17 @@ Gibt Informationen über interne Strukturen aus.
 ! Beispiel
 |-
 | '''append'''
-| boolean
+| [[Deutsche-Dokumentation#parametertypen|bool]]
 | Das Ergebnis wird im Zielpuffer angehängt.
 | append
 |-
 | '''output'''
-| Puffername
+| [[Deutsche-Dokumentation#parametertypen|bufferName]]
 | das Ergebnis wird in diesen Puffer geschrieben. Voreinstellung: output
 | output=result
 |-
 | '''what'''
-| string ohne Delimiter
+| [[Deutsche-Dokumentation#parametertypen|string]] (ohne Delimiter)
 | Spezifiziert, was ausgegeben werden soll. Möglich sind: buffers Voreinstellung: buffers
 | what=buffers
 |}
