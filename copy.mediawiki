@@ -6,22 +6,22 @@
 ! Beispiel
 |-
 | '''append'''
-|boolean
+| [[Deutsche-Dokumentation#parametertypen|bool]]
 | Das Ergebnis wird im Zielpuffer angehängt
 | append
 |-
 | '''input'''
-| Puffername
+| [[Deutsche-Dokumentation#parametertypen|bufferName]]
 | Puffer, der kopiert wird. Voreinstellung: input
 | input=examples
 |-
 | '''output'''
-| Puffername
+| [[Deutsche-Dokumentation#parametertypen|bufferName]]
 | Das Ergebnis wird in diesen Puffer geschrieben. Voreinstellung: output
 | output=result
 |-
 | '''text'''
-| string
+| [[Deutsche-Dokumentation#parametertypen|string]]
 | Kann alternativ zu '''input''' angegeben werden. Dann wird dieser Text ins Ziel kopiert. 
 Kann auch ein '''interpolierter Text''' sein, dann steht vor dem Delimiter i und das Esc-Zeichen.
 | text="Hello" text=i%"First line%nSecond line"
