@@ -9,32 +9,32 @@ Zählt das Vorkommen eines Suchmusters in einem Puffer.
 ! Beispiel
 |-
 | '''append'''
-|boolean
+| [[Deutsche-Dokumentation#parametertypen|bool]]
 | Das Ergebnis wird im Zielpuffer angehängt.
 | append
 |-
 | '''input'''
-| Puffername
+| [[Deutsche-Dokumentation#parametertypen|bufferName]]
 | In diesem Puffer wird gezählt. Voreinstellung: input
 | input=adresses
 |-
 | '''output'''
-| Puffername
+| [[Deutsche-Dokumentation#parametertypen|bufferName]]
 | Das Ergebnis wir in diesen Puffer geschrieben. Voreinstellung: output
 | output=result
 |-
 | '''marker'''
-| character
+| [[Deutsche-Dokumentation#parametertypen|character]]
 | Definiert einen Platzhalter für die Ergebniszahl in '''template'''. Voreinstellung: '#'
 | marker=*
 |-
 | '''template'''
-| string
+| [[Deutsche-Dokumentation#parametertypen|string]]
 | Vorlage, wie die Ergebnismeldung aussieht. Muss '''marker''' enthalten. Voreinstellung: der Wert von '''marker'''
 | template="# hits: *"
 |-
 | '''what'''
-| string
+| [[Deutsche-Dokumentation#parametertypen|pattern]]
 | Suchmuster: String (auch interpoliert) oder regulärer Ausdruck
 | what="address"<br>what=r/\d+/
 |}
