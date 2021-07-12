@@ -8,12 +8,12 @@ Vertauscht den Inhalt von zwei Puffern.
 ! Beispiel
 |-
 | '''a'''
-| Puffername
+| [[Deutsche-Dokumentation#parametertypen|bufferName]]
 | Erster Tauschpuffer.
 | a=result
 |-
 | '''b'''
-| Puffername
+| [[Deutsche-Dokumentation#parametertypen|bufferName]]
 | Zweiter Tauschpuffer.
 | b=input
 |}
