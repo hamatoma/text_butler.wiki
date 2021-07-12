@@ -6,17 +6,17 @@
 ! Beispiel
 |-
 | '''append'''
-|boolean
+| [[Deutsche-Dokumentation#parametertypen|bool]]
 | Der Pufferinhalt wird an die Datei angehängt.
 | append
 |-
 | '''file'''
-| string
+| [[Deutsche-Dokumentation#parametertypen|string]]
 | Datei, in die gespeichert wird.
 | file="addresses.txt"
 |-
 | '''input'''
-| Puffername
+| [[Deutsche-Dokumentation#parametertypen|bufferName]]
 | Der Inhalt dieses Puffers wird in die Datei geschrieben. Voreinstellung: output
 | input=result
 |}
