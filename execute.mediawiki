@@ -9,7 +9,7 @@ Ausführen von Kommandos in einem Puffer.
 ! Beispiel
 |-
 | '''input'''
-| Puffername
+| [[Deutsche-Dokumentation#parametertypen|bufferName]]
 | Pro Zeile steht hier ein Kommando. Diese werden der Reihe nach ausgeführt.
 | execute input=script
 |}
