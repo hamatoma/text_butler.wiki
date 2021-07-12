@@ -9,7 +9,7 @@ Es kann ein Puffer gelöscht werden. Existiert der Puffer noch nicht, wird er an
 ! Beispiel
 |-
 | '''output'''
-| Puffername
+| [[Deutsche-Dokumentation#parametertypen|bufferName]]
 | Das Ergebnis wir in diesen Puffer geschrieben. Voreinstellung: output
 | output=result
 |}
