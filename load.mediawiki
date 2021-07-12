@@ -6,17 +6,17 @@
 ! Beispiel
 |-
 | '''append'''
-|boolean
+| [[Deutsche-Dokumentation#parametertypen|bool]]
 | Der Dateiinhalt wird im Zielpuffer angehängt
 | append
 |-
 | '''file'''
-| string
+| [[Deutsche-Dokumentation#parametertypen|string]]
 | Datei, aus der der Inhalt geholt wird.
 | file="addresses.txt"
 |-
 | '''output'''
-| Puffername
+| [[Deutsche-Dokumentation#parametertypen|bufferName]]
 | In diesen Puffer wird der Dateiinhalt abgelegt. Voreinstellung: input
 | output=result
 |}
