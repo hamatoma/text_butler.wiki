@@ -69,8 +69,7 @@ Wird kein '''Templates''' angegeben, wird die ganze Zeile mit dem Treffer ausgeg
 |}
 
 '''Hinweise''':
-* Von den Parametern '''filter''' und '''Filters''' muss genau einer angegeben werden, also nicht keiner
-und nicht beide.
+* Von den Parametern '''filter''' und '''Filters''' muss genau einer angegeben werden, also nicht keiner und nicht beide.
 * Von den Parametern '''template''' und '''Templates''' darf höchstens einer angegeben werden.
 
 === Platzhalter ===
