@@ -68,9 +68,10 @@ Wird kein '''Templates''' angegeben, wird die ganze Zeile mit dem Treffer ausgeg
 | <code>Templates=;i~"Name: %1%~n";i~"Id: %1%~n"</code>
 |}
 
-'''Hinweis''': Von den Parametern '''filter''' und '''Filters''' muss genau einer angegeben werden, also nicht keiner
+'''Hinweise''':
+* Von den Parametern '''filter''' und '''Filters''' muss genau einer angegeben werden, also nicht keiner
 und nicht beide.
-Von den Parametern '''template''' und '''Templates''' darf höchstens einer angegeben werden.
+* Von den Parametern '''template''' und '''Templates''' darf höchstens einer angegeben werden.
 
 === Platzhalter ===
 In den Parametern '''template''' und '''Templates''' können folgende Platzhalter auftauchen:
