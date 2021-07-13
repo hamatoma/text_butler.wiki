@@ -19,6 +19,11 @@ Diese Platzhalter werden im Vorlagetext eingefügt und bei der Duplizierung durc
 | Basis für laufende Zeichenfolge.
 | <code>baseChar=a</code>
 |-
+| '''BaseChars'''
+| [[Deutsche-Dokumentation#parametertypen|string]]
+| Basen für laufende Zeichenfolge, wenn mehrere  fortlaufende Elemente verwendet werden.
+| <code>BaseChars="aA"</code>
+|-
 | '''count'''
 | [[Deutsche-Dokumentation#parametertypen|nat]]
 | So oft wird der Text kopiert.
@@ -71,6 +76,7 @@ Einer zum Trennen der "Bereiche", im Beispiel ";", je Bereich einer zum Trennen 
 | <code>Values=",bob,eva"</code><br/>
 <code>Values=i%",%tone%n,%ttwo%n,%tthree%n"</code>
 |}
+* Die Parameter BaseChars, ListValues, Offsets und Steps müssen, falls benutzt, jeweils gleich viele Elemente besitzen.
 
 === Platzhalter ===
 Hinweis: die Delimiter der Platzhalter sind frei wählbar (Parameter meta), im Beispiel wird % verwendet.
