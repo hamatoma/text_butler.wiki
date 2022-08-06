@@ -13,7 +13,7 @@ There are predefined buffers, but additional buffers can be defined.
 Three lines are entered in the "input" buffer:
 <pre>Joe,2,usr
 Ada,3,usr
-Bob, 1, Adm
+Bob,1,Adm
 </pre>
 Enter in the command line:
 <pre>filter what="adm"
