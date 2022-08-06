@@ -12,7 +12,7 @@
 ** [[store]]
 ** [[swap]]
 ** [[text_slave (Kommandozeilenprogramm)]]
-* English Documentation
+* [[English Documentation]]
 ** [[clear en]]
 ** [[copy en]]
 ** [[count en]]
