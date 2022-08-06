@@ -24,4 +24,4 @@
 ** [[show en]]
 ** [[store en]]
 ** [[swap en]]
-** [[text_slave en)]]
+** [[text_slave en]]
