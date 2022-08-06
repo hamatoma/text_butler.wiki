@@ -1,5 +1,5 @@
 == clear ==
-Es kann ein Puffer gelöscht werden. Existiert der Puffer noch nicht, wird er angelegt.
+Der Pufferinhalt wird gelöscht. Existiert der Puffer noch nicht, wird er angelegt (leer).
 
 === Parameter ===
 {| class="wikitable"
