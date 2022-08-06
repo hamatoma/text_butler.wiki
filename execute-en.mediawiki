@@ -24,6 +24,6 @@ Command:
 </pre>
 Then the "output" buffer says:
 <pre>0: Id: id1 Name: AAA
-1:id:id2name:BBB
+1: Id: id2 Name: BBB
 2: Id: id3 Name: CCC
 </pre>
