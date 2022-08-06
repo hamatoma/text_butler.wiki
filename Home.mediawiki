@@ -17,6 +17,19 @@ There are two symbolic links:
 * <code>/usr/bin/run_text_butler</code> to start the GUI version
 * <code>/usr/bin/text_slave</code> to start the command line version
 
+== Web ==
+* Create a directory for the website. 
+* Fetch the archive website.tgz and unpack it in the directory.
+* Run InstallWebsite.sh
+<pre>
+BASE=/home/html/www
+DOMAIN=butler.huber.de
+mkdir -p $BASE/$DOMAIN
+cd $BASE/$DOMAIN
+wget -O /tmp/Install.sh https://github.com/hamatoma/text_butler/tree/main/tools/website.tgz
+unzip website.tgz && rm website.tgz
+./InstallWebsite.sh $DOMAIN
+</pre>
 = Content =
 * [[Deutsche Dokumentation]]
 
