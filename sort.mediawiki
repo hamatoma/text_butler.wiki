@@ -37,6 +37,11 @@ Sortieren von Zeilen nach verschiedenen Kriterien.
 | [[Deutsche-Dokumentation#parametertypen|regExpr]]
 | Ein regulärer Ausdruck, der Suchbereiche definiert. Die suchrelevanten Zeichenketten werden als Gruppen (mit '(' und ')' eingeschlosson) definiert. Dieser Parameter setzt automatisch den Typ auf "regexpr".
 | <code>regexpr=r/name: (\w+).*id: (\d+).*role: (\w+)/</code>
+|-
+| '''separator'''
+| [[English-Documentation#parametertypes|pattern]]
+| Ein Suchmuster (String oder regulärer Ausdruck), das die Worte voneinander trennt. Die suchrelevanten Zeichenketten werden durch Gruppen (umrahmt von '(' und ')') definiert. Dieser Parameter setzt automatisch den Typ auf "word". Default: Leerzeichen und Tabulatoren: <code>r/\s+/</code>
+| <code>sep=","</code><br><code>sep=r/[,;]/</code>
 |}
 
 === Beispiele ===
