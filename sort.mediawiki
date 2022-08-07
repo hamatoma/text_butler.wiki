@@ -1,0 +1,56 @@
+Sortieren von Zeilen nach verschiedenen Kriterien.
+
+* Die Bereiche, die für die Sortierung relevant sind, können Zeichenbereiche (von Zeichen x bis Zeichen y) oder wortbasiert (von Wort x bis Wort y) sein oder reguläre Ausdrücke sein.
+* Die Worttrenner können definiert werden.
+* Es können mehrere Bereiche definiert werden.
+* Ein Bereich kann als "numerisch" gekennzeichnet werden: Dann erfolgt die Sortierung nach dem Zahlwert, nicht alphanumerisch. Zahlen können Ganzzahlen oder Gleitpunktzahlen sein.
+
+=== Parameter ===
+
+{| class="wikitable"
+! Name
+! Typ
+! Beschreibung
+! Beispiel
+| '''input'''
+| [[Deutsche-Dokumentation#parametertypen|bufferName]]
+| Der Text aus diesem Puffer wird untersucht. Voreinstellung: input
+| <code>input=data</code>
+|-
+| '''output'''
+| [[Deutsche-Dokumentation#parametertypen|bufferName]]
+| das Ergebnis wird in diesen Puffer geschrieben. Voreinstellung: output
+| <code>output=result</code>
+|-
+| '''type'''
+| [[Deutsche-Dokumentation#parametertypen|string]]
+| Typ des Bereichs: char word regexpr Voreinstellung: char
+| <code>type=word
+|-
+| '''range'''
+| [[Deutsche-Dokumentation#parametertypen|string]]
+| Syntax: ['n']start[-end] Ein Bereich besteht aus einem Startwert und evt. einem Endwert, der mit '-' getrennt wird. Der Bereich kann  mit 'n' beginnen, dann ist er numerisch. Es können mehrere Bereiche angegeben werden, Trenner ist ','. Start- und Endwerte beginnen mit 1 für den ersten Wert usw.
+| <code>n3,n4-5,1</code><br/>
+|-
+| '''regexpr'''
+| [[Deutsche-Dokumentation#parametertypen|regExpr]]
+| Ein regulärer Ausdruck, der Suchbereiche definiert. Die suchrelevanten Zeichenketten werden als Gruppen (mit '(' und ')' eingeschlosson) definiert. Dieser Parameter setzt automatisch den Typ auf "regexpr".
+| <code>regexpr=r/name: (\w+).*(id: (\d+).*role: (\w+)/</code><br/>
+|}
+
+=== Beispiele ===
+==== Beispiel 1: Sortieren einer CSV-Datei ====
+Im Puffer csv steht:
+<pre>Joe,1,user
+Bob,2,adm
+Charly,11,user
+</pre>
+Kommando:
+<pre>sort input=csv type=word ranges=3,n2,1 separator=","
+reverse input=output output=csv
+</pre>
+Im Ergebnispuffer output (Voreinstellung) steht:
+<pre>Bob,2,adm
+Joe,1,user
+Charly,11,user
+</pre>
