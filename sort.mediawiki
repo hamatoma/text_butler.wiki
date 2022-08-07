@@ -28,7 +28,7 @@ Sortieren von Zeilen nach verschiedenen Kriterien.
 | Typ des Bereichs: char word regexpr Voreinstellung: char
 | <code>type=word</code>
 |-
-| '''range'''
+| '''ranges'''
 | [[Deutsche-Dokumentation#parametertypen|string]]
 | Syntax: ['n']start[-end] Ein Bereich besteht aus einem Startwert und evt. einem Endwert, der mit '-' getrennt wird. Der Bereich kann  mit 'n' beginnen, dann ist er numerisch. Es können mehrere Bereiche angegeben werden, Trenner ist ','. Start- und Endwerte beginnen mit 1 für den ersten Wert. Der Endwert ist inklusiv. Ist kein Endwert angegeben, ist der Startwert auch der Endwert.
 | <code>n3,n4-5,1</code><br/>
