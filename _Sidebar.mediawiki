@@ -13,6 +13,7 @@
 ** [[swap]]
 ** [[text_slave (Kommandozeilenprogramm)]]
 * [[English Documentation]]
+** [[English Documentation|Overview]]
 ** [[clear en]]
 ** [[copy en]]
 ** [[count en]]
