@@ -1,0 +1,150 @@
+Patterns are used to specify the parts of the input that should appear in the output.
+
+=== Parameters ===
+
+{| class="wikitable"
+! Surname
+! Type
+! Description
+! Example
+|-
+| '''append'''
+| [[English-Documentation#parametertypes|bool]]
+| the result is appended in the destination buffer
+| <code>app</code>
+|-
+| '''end'''
+| [[English-Documentation#parametertypes|pattern]]
+| Only lines that come before a line that matches this search pattern are examined.
+| <code>end="</address>"</code>
+|-
+| '''filter'''
+| [[English-Documentation#parametertypes|pattern]]
+| If a line matches this regular expression, it is transferred to the target.
+| <code>filter=r/2021\.\d+.\d+/</code>
+|-
+| '''Filter'''
+| [[English-Documentation#parametertypes|patternList]]
+| A list of regular expressions: If one fits on a line, it will be included in the target. auto separator.
+| <code>Filters=;/Hello /;r/[hH]i /"</code>
+|-
+| '''input'''
+| [[English-Documentation#parametertypes|bufferName]]
+| The text from this buffer is filtered. Default: input
+| <code>input=data</code>
+|-
+| '''meta'''
+| [[English-Documentation#parametertypes|character]]
+| Delimiter for the placeholders inside '''input'''. Default: %
+| <code>meta=%</code>
+|-
+| '''output'''
+| [[English-Documentation#parametertypes|bufferName]]
+| the result is written to this buffer. Default: output
+| <code>output=result</code>
+|-
+| '''repeat'''
+| [[English-Documentation#parametertypes|nat]]
+| If this number is greater than 1, the area '''start''' and '''end''' is searched for accordingly. 0: search as often as you like.
+Only useful if both '''start''' and '''end''' are defined. Default: 1
+| repeat=5
+|-
+| '''begin'''
+| [[English-Documentation#parametertypes|pattern]]
+| Only lines that follow a line that matches this search pattern are examined.
+| <code>start=/<address>/</code><br/><code>start=r/<(id|name)/</code>
+|-
+| '''template'''
+| [[English-Documentation#parametertypes|string]]
+| This template is output for each hit after the placeholders have been replaced there.
+If no '''template''' is specified, the entire line with the match is output. May contain interpolated text.
+| <code>template=i~"Name: %1%~n"</code>
+|-
+| '''Template'''
+| [[English-Documentation#parametertypes|stringList]]
+| The analogue of '''template''' if '''Filters''' is specified instead of '''filter'''.
+The first entry in 'Templates' maps to the first entry in '''Filters''', and so on.
+If no '''Templates''' is specified, the entire line with the match is output. May contain interpolated text.
+| <code>Templates=;i~"Name: %1%~n";i~"Id: %1%~n"</code>
+|}
+
+'''Hints''':
+* Exactly one of the parameters '''filter''' and '''Filters''' must be specified, not none and not both.
+* At most one of the parameters '''template''' and '''Templates''' may be specified.
+
+=== Placeholders ===
+The following placeholders can appear in the parameters '''template''' and '''Templates''':
+* %group0%: the entire regular expression match.
+* %group1%: what is matched with the first pair of parentheses in the regular expression. Pairs of parentheses are numbered after the occurrence of the opening parenthesis.
+* %group2%: what is matched with the second pair of brackets in the regular expression.
+and so forth.
+* %0%: the short form for %group0%
+* %1%: the short form for %group1%
+
+'''Note:''' The delimiters "%" of the placeholders can be changed via the parameter '''meta'''.
+
+=== Examples ===
+
+Applies to all examples: Buffer input contains:
+<pre><?xml version="1.0" encoding="UTF-8"?>
+<staff>
+  <company>
+    <name>Easy Rider</name>
+  </company>
+  <person>
+    <id>1</id>
+    <name>Adam</name>
+  </person>
+  <person>
+    <id>2</id>
+    <name>Berta</name>
+  </person>
+  <person>
+    <id>3</id>
+    <name>Charly</name>
+  </person>
+</staff>
+</pre>
+Command:
+<pre>filter fi=/name/
+</pre>
+Buffer output says:
+<pre> <name>Easy Rider</name>
+    <name>Adam</name>
+    <name>Berta</name>
+    <name>Charlie</name>
+</pre>
+Command:
+<pre>filter start=/<person/ end=!</person! fi=/name/ repeat=2
+</pre>
+Buffer output says:
+<pre> <name>Adam</name>
+    <name>Berta</name>
+</pre>
+Command:
+<pre>filter start=/<person/ end=!</person! fi=r/<(name|id)>(.*?)</ repeat=2 template="%group1%: %group2%
+</pre>
+Buffer output says:
+<pre>id: 1
+name: Adam
+ID: 2
+name Bertha
+</pre>
+Command:
+<pre>filter start=/<person/ end=!</person! Filters=;"<name";"<id" repeat=2
+</pre>
+In Buffer output:
+<pre>    <id>1</id>    
+    <name>Adam</name>
+    <id>1</id>    
+    <name>Berta</name>
+</pre>
+Command:
+<pre>filter start=/<person/ end=!</person! Filters=;r"<(name)>(.?*)<";r"<id>(.?*)<" repeat=2 Templates=";%1%: %2%;no: %1% "
+</pre>
+In Buffer output:
+<pre>no: 1
+name: Adam
+no: 2
+name: Berta
+</pre>
