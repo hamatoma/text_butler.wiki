@@ -33,4 +33,5 @@ Danach steht im Puffer "output":
 history
 input
 output
+log
 </pre>
