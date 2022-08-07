@@ -13,7 +13,7 @@
 ** [[sort]]
 ** [[store]]
 ** [[swap]]
-** [[text_slave (Kommandozeilenprogramm)]]
+** [[text_slave]] Kommandozeilenprogramm
 * [[English Documentation]]
 ** [[English Documentation|Overview]]
 ** [[clear en]]
