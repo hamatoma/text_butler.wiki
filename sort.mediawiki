@@ -86,7 +86,7 @@ opt: dirs: 29 files: 1239 MBytes: 123.432
 data: dirs: 4988 files: 792374 MBytes: 542034.774
 </pre>
 Kommando:
-<pre>sort input=data Filters=;r/MBytes: ([\d.]+)/;r/dirs: (\d+)/;r/files: (\d+)/ ranges=n1,n1,n1
+<pre>sort input=data Filters=;r/MBytes: ([\d.]+)/;r/dirs: (\d+)/;r/files: (\d+)/ ranges="n1,n1,n1"
 </pre>
 Im Ergebnispuffer output (Voreinstellung) steht, nach Datenmenge sortiert:
 <pre>data: dirs: 4988 files: 792374 MBytes: 542034.774
