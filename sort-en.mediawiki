@@ -33,10 +33,15 @@ Sort rows according to different criteria.
 | Syntax: ['n']start[-end] A range consists of a start value and possibly an end value, which is separated by '-'. The range can start with 'n', then it is numeric. Several areas can be specified, separator is ','. Start and end values ​​start with 1 for the first value. The final value is included. If no end value is specified, the start value is also the end value.
 | <code>n3,n4-5,1</code><br/>
 |-
-| '''regexpr'''
+| '''filter'''
 | [[English-Documentation#parametertypes|pattern]]
-| A pattern (string or regular expression) that defines search scopes. The search-relevant character strings are defined as groups (enclosed by '(' and ')'). This parameter automatically sets the type to "regexpr".
+| A pattern (regular expression) that defines search scopes. The search-relevant character strings are defined as groups (enclosed by '(' and ')'). This parameter automatically sets the type to "regexpr".
 | <code>regexpr=r/name: (\w+).*id: (\d+).*role: (\w+)/</code>
+|-
+| '''Filters'''
+| [[English-Dokumentation#parametertypen|patternList]]
+| A list of patterns (regular expressions) that defines search scopes. The search-relevant character strings are defined as groups (enclosed by '(' and ')'). This parameter automatically sets the type to "regexpr".
+| <code>Filters=;r/id: (\d+)r/;r/name: (\w+)/;r/role: (\w+)/</code>
 |-
 | '''separator'''
 | [[English-Documentation#parametertypes|pattern]]
@@ -60,7 +65,7 @@ The result buffer output (default setting) contains:
 Joe,1,user
 Charlie,11,user
 </pre>
-==== Example 2: Sorting a file statistic ====
+==== Example 2: Sorting a file statistic with one regular expression ====
 The data buffer contains:
 <pre>home: dirs: 122 hidden-dirs: 29 files: 38299 MBytes: 1203,042
 opt: dirs: 29 files: 1239 MBytes: 123,432
@@ -73,4 +78,18 @@ The result buffer output (default setting) contains, sorted by data volume:
 <pre>data: dirs: 4988 files: 792374 MBytes: 542034.774
 home: dirs: 122 hidden-dirs: 29 files: 38299 MBytes: 1203,042
 opt: dirs: 29 files: 1239 MBytes: 123,432
+</pre>
+==== Example 3: Sorting a file statistic with a list of regular expressions ====
+The buffer data contains:
+<pre>home: dirs: 122 hidden-dirs: 29 files: 38299 MBytes: 1203.042
+opt: dirs: 29 files: 1239 MBytes: 123.432
+data: dirs: 4988 files: 792374 MBytes: 542034.774
+</pre>
+Command:
+<pre>sort input=data Filters=;r/MBytes: ([\d.]+)/;r/dirs: (\d+)/;r/files: (\d+)/ ranges="n1,n1,n1"
+</pre>
+The buffer output (default) contains, sorted by the size:
+<pre>data: dirs: 4988 files: 792374 MBytes: 542034.774
+home: dirs: 122 hidden-dirs: 29 files: 38299 MBytes: 1203.042
+opt: dirs: 29 files: 1239 MBytes: 123.432
 </pre>
