@@ -57,8 +57,8 @@ Im Puffer html steht:
 </pre>
 Kommando:
 <pre>
-insert in=html out=html at=1 what=i"<html>\n<body>\n" exclude=r/<body>/
-insert in=html out=html at=0 what="</body>\n</html>\n" exclude=r/</body>/
+insert in=html out=html at=1 what=i"<html>\n<body>" exclude=r/<body>/
+insert in=html out=html at=0 what="</body>\n</html>" exclude=r/</body>/
 </pre>
 Im Ergebnispuffer html steht:
 <pre>
