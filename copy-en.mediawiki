@@ -35,7 +35,8 @@ The "todo" buffer contains:
 <pre>Greetings
 </pre>
 Command:
-<pre>copy out=todo append
+<pre>copy text=i%"%n" out=todo append
+copy out=todo append
 </pre>
 After that the contents in "todo" is:
 <pre>Greetings
