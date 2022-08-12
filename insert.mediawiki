@@ -45,7 +45,7 @@ Es kann eine Bedingung (Existieren eines Suchausdrucks), um die Einfügung zu ig
 | '''what'''
 | [[Deutsche-Dokumentation#parametertypen|string]]
 | Das ist der Text, der eingefügt wird.
-| <code>what=i\"line1\nline2\n"</code><br/>
+| <code>what=i%"line1%nline2%n"</code><br/>
 <code>what=i%"%buffer3"</code>
 |}
 === Beispiele ===
@@ -57,8 +57,8 @@ Im Puffer html steht:
 </pre>
 Kommando:
 <pre>
-insert in=html out=html at=1 what=i"<html>\n<body>" exclude=r/<body>/
-insert in=html out=html at=0 what="</body>\n</html>" exclude=r/</body>/
+insert in=html out=html at=1 what=i%"<html>%n<body>" exclusion=r/<body>/
+insert in=html out=html at=0 what=i%"</body>%n</html>" exclusion=r%</body>%
 </pre>
 Im Ergebnispuffer html steht:
 <pre>
