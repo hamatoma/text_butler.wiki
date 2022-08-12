@@ -44,7 +44,7 @@ There can be a condition (existence of a search expression) to ignore the insert
 | '''what'''
 | [[English-Documentation#parametertypes|string]]
 | This is the text that will be pasted.
-| <code>what=i\"line1\nline2\n"</code><br/>
+| <code>what=i%"line1%nline2%n"</code><br/>
 <code>what=i%"%buffer3"</code>
 |}
 === Examples ===
@@ -56,8 +56,8 @@ In the buffer html is:
 </pre>
 Command:
 <pre>
-insert in=html out=html at=1 what=i"<html>\n<body>\n" exclude=r/<body>/
-insert in=html out=html at=0 what="</body>\n</html>\n" exclude=r/</body>/
+insert in=html out=html at=1 what=i%"<html>%n<body>" exclusion=r/<body>/
+insert in=html out=html at=0 what=i%"</body>%n</html>" exclusion=r%</body>%
 </pre>
 The result buffer html contains:
 <pre>
