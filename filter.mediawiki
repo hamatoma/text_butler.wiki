@@ -61,7 +61,7 @@ Nur sinnvoll, wenn sowohl '''start''' und '''end''' definiert sind. Voreinstellu
 |-
 | '''start'''
 | [[Deutsche-Dokumentation#parametertypen|pattern]]
-| Es werden nur Zeilen untersucht, die hinter einer Zeile stehen, die auf dieses Suchmuster passt.
+| Es werden nur Zeilen untersucht, die ab einer Zeile stehen, die auf dieses Suchmuster passt.
 | <code>start=/<address>/</code><br/><code>start=r/<(id|name)/</code>
 |-
 | '''template'''
