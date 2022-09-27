@@ -165,7 +165,7 @@ name: Berta
 </pre>
 ==== Beispiel 6 ====
 Kommando:
-<pre>filter start=/<person/ excluded=r!id|person!
+<pre>filter start=/<person/ excluded=r!id|person|staff!
 </pre>
 In Puffer output steht:
 <pre>
