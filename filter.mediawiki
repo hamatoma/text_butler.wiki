@@ -18,6 +18,16 @@ Mit Suchmustern werden die Teile der Eingabe spezifiziert, die in der Ausgabe er
 | Es werden nur Zeilen untersucht, die vor einer Zeile stehen, die auf dieses Suchmuster passt.
 | <code>end="</address>"</code>
 |-
+| '''excluded'''
+| [[Deutsche-Dokumentation#parametertypen|pattern]]
+| Passt eine Zeile auf diesen regulärer Ausdruck, wird sie '''nicht''' ins Ziel übernommen.
+| <code>excluded=r/2021\.\d+.\d+/</code>
+|-
+| '''Excluded'''
+| [[Deutsche-Dokumentation#parametertypen|patternList]]
+| Eine Liste von regulären Ausdrücken: Passte eine auf eine Zeile, wird diese '''nicht''' ins Ziel übernommen. Auto-Separator.
+| <code>Excluded=;/Hello /;r/[hH]i /"</code>
+|-
 | '''filter'''
 | [[Deutsche-Dokumentation#parametertypen|pattern]]
 | Passt eine Zeile auf diesen regulärer Ausdruck, wird sie ins Ziel übernommen.
@@ -45,7 +55,7 @@ Mit Suchmustern werden die Teile der Eingabe spezifiziert, die in der Ausgabe er
 |-
 | '''repeat'''
 | [[Deutsche-Dokumentation#parametertypen|nat]]
-| Ist diese Zahl größer 1, wird der Bereich '''start''' und '''end''' entsprechend oft gesucht. 0:  beliebig oft suchen. 
+| Ist diese Zahl größer 1, wird der Bereich '''start''' und '''end''' entsprechend oft gesucht. 0:  beliebig oft suchen.
 Nur sinnvoll, wenn sowohl '''start''' und '''end''' definiert sind. Voreinstellung: 1
 | repeat=5
 |-
@@ -134,9 +144,9 @@ Kommando:
 <pre>filter start=/<person/ end=!</person! Filters=;"<name";"<id" repeat=2
 </pre>
 In Puffer output:
-<pre>    <id>1</id>    
+<pre>    <id>1</id>
     <name>Adam</name>
-    <id>1</id>    
+    <id>1</id>
     <name>Berta</name>
 </pre>
 Kommando:
@@ -147,4 +157,13 @@ In Puffer output:
 name: Adam
 no: 2
 name: Berta
+</pre>
+Kommando:
+<pre>filter start=/<person/ excluded=r!id|person!
+</pre>
+In Puffer output steht:
+<pre>
+    <id>1</id>
+    <id>2</id>
+    <id>3</id>
 </pre>
