@@ -115,6 +115,7 @@ Gilt für alle Beispiele: In Puffer input steht:
   </person>
 </staff>
 </pre>
+==== Beispiel 1 ====
 Kommando:
 <pre>filter fi=/name/
 </pre>
@@ -124,6 +125,7 @@ In Puffer output steht:
     <name>Berta</name>
     <name>Charly</name>
 </pre>
+==== Beispiel 2 ====
 Kommando:
 <pre>filter start=/<person/ end=!</person! fi=/name/ repeat=2
 </pre>
@@ -131,8 +133,9 @@ In Puffer output steht:
 <pre>    <name>Adam</name>
     <name>Berta</name>
 </pre>
+==== Beispiel 3 ====
 Kommando:
-<pre>filter start=/<person/ end=!</person! fi=r/<(name|id)>(.*?)</ repeat=2 template="%group1%: %group2%
+<pre>filter start=/<person/ end=!</person! fi=r/<(name|id)>(.*?)</ repeat=2 template="%group1%: %group2%"
 </pre>
 In Puffer output steht:
 <pre>id: 1
@@ -140,8 +143,9 @@ name: Adam
 id: 2
 name Berta
 </pre>
+==== Beispiel 4 ====
 Kommando:
-<pre>filter start=/<person/ end=!</person! Filters=;"<name";"<id" repeat=2
+<pre>filter start=/<person/ end=!/person! Filters=;"<name";"<id" repeat=2
 </pre>
 In Puffer output:
 <pre>    <id>1</id>
@@ -149,8 +153,9 @@ In Puffer output:
     <id>1</id>
     <name>Berta</name>
 </pre>
+==== Beispiel 5 ====
 Kommando:
-<pre>filter start=/<person/ end=!</person! Filters=;r"<(name)>(.?*)<";r"<id>(.?*)<" repeat=2 Templates=";%1%: %2%;no: %1%"
+<pre>filter start=/<person/ end=!</person! Filters=;r"<(name)>(.*?)<";r"<id>(.*?)<" repeat=2 Templates=;"%1%: %2%\n";"no: %1%\n"
 </pre>
 In Puffer output:
 <pre>no: 1
@@ -158,6 +163,7 @@ name: Adam
 no: 2
 name: Berta
 </pre>
+==== Beispiel 6 ====
 Kommando:
 <pre>filter start=/<person/ excluded=r!id|person!
 </pre>
